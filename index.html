@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Proposal</title>
+<style>
+    body { margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; overflow: hidden; background: radial-gradient(circle at 50% 50%, #0d0d1a, #000000); color: white; height: 100vh; }
+    .star { position: absolute; background: white; border-radius: 50%; opacity: 0.8; animation: twinkle 5s infinite; }
+    @keyframes twinkle { 0%,100% {opacity: 0.8; transform: scale(1);} 50% {opacity: 0.2; transform: scale(0.5);} }
+    .nebula { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,64,129,0.3), transparent); animation: floatNebula linear infinite; }
+    @keyframes floatNebula { 0% {transform: translateY(0) rotate(0deg);} 100% {transform: translateY(-200px) rotate(360deg);} }
+    .heart { position: absolute; width: 20px; height: 20px; background: red; transform: rotate(-45deg); animation: floatHeart linear infinite; opacity: 0.7; }
+    .heart::before, .heart::after { content: ''; position: absolute; width: 20px; height: 20px; background: red; border-radius: 50%; }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: 10px; top: 0; }
+    @keyframes floatHeart { 0% { transform: translateY(0) rotate(-45deg); opacity: 0.7;} 100% { transform: translateY(-600px) rotate(-45deg); opacity: 0;} }
+    .container { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; max-width: 600px; padding: 30px; background: rgba(0,0,0,0.5); border-radius: 20px; box-shadow: 0 0 50px rgba(255,64,129,0.4); animation: fadeIn 2s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translate(-50%, -60%); } to { opacity: 1; transform: translate(-50%, -50%); } }
+    h1 { font-size: 3rem; margin-bottom: 20px; color: #ff4081; text-shadow: 0 0 10px #ff4081, 0 0 20px #ff4081; animation: glow 2s ease-in-out infinite alternate; }
+    @keyframes glow { 0% { text-shadow: 0 0 10px #ff4081, 0 0 20px #ff4081; } 100% { text-shadow: 0 0 30px #ff79b0, 0 0 50px #ff79b0; } }
+    p { font-size: 1.2rem; margin-bottom: 30px; line-height: 1.5; color: #ffffffcc; }
+    .btn { padding: 15px 35px; font-size: 1.3rem; border: none; border-radius: 10px; cursor: pointer; background: linear-gradient(45deg, #ff4081, #7c4dff); color: white; box-shadow: 0 0 30px rgba(255,64,129,0.5); transition: transform 0.2s, box-shadow 0.2s; }
+    .btn:hover { transform: scale(1.1); box-shadow: 0 0 50px rgba(255,64,129,0.8); }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>My Love ❤️</h1>
+    <p>I want you to be my forever.<br>
+    You are the most beautiful part of my life.<br>
+    Will you spend the rest of your life with me?</p>
+    <button class="btn" onclick="acceptProposal()">Yes, I will!</button>
+</div>
+
+<audio id="romanticMusic" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    for(let i=0;i<150;i++){
+        let star = document.createElement('div');
+        star.className = 'star';
+        let size = Math.random()*2+1;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.top = Math.random()*window.innerHeight + 'px';
+        star.style.left = Math.random()*window.innerWidth + 'px';
+        star.style.animationDuration = (Math.random()*5+2)+'s';
+        document.body.appendChild(star);
+    }
+
+    for(let i=0;i<10;i++){
+        let nebula = document.createElement('div');
+        nebula.className = 'nebula';
+        let size = Math.random()*200+100;
+        nebula.style.width = size + 'px';
+        nebula.style.height = size + 'px';
+        nebula.style.top = Math.random()*window.innerHeight + 'px';
+        nebula.style.left = Math.random()*window.innerWidth + 'px';
+        nebula.style.animationDuration = (Math.random()*30+20)+'s';
+        nebula.style.background = `radial-gradient(circle, rgba(255,64,129,0.${Math.floor(Math.random()*4+3)}) 0%, transparent 70%)`;
+        document.body.appendChild(nebula);
+    }
+
+    for(let i=0;i<20;i++){
+        let heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random()*window.innerWidth + 'px';
+        heart.style.animationDuration = (Math.random()*10+5)+'s';
+        heart.style.animationDelay = (Math.random()*5)+'s';
+        document.body.appendChild(heart);
+    }
+
+    function acceptProposal(){
+        document.querySelector('.container').innerHTML = `
+            <h1>💖 Thank You 💖</h1>
+            <p>I am so happy you accepted my proposal!<br>
+            Our beautiful journey together starts now.</p>
+        `;
+        document.getElementById('romanticMusic').pause();
+    }
+
+    setTimeout(() => {
+        location.reload();
+    }, 300000);
+</script>
+
+</body>
+</html>
